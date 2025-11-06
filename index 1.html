@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Tareas con Login</title>
+  <link rel="stylesheet" href="Decoracion.css">
+</head>
+<body>
+  <div id="loginScreen" class="login-container">
+    <h2>🔐 Iniciar Sesión</h2>
+    <div id="messageContainer"></div>
+    <form class="login-form" onsubmit="return false;">
+      <input type="text" id="username" placeholder="Usuario" required>
+      <input type="password" id="password" placeholder="Contraseña" required>
+      <button type="button" onclick="login()">Iniciar Sesión</button>
+    </form>
+    <div class="toggle-form">
+      ¿No tienes cuenta? <a onclick="toggleForm()">Regístrate aquí</a>
+    </div>
+  </div>
+
+  <div id="registerScreen" class="login-container" style="display: none;">
+    <h2>📝 Registro</h2>
+    <div id="registerMessageContainer"></div>
+    <form class="login-form" onsubmit="return false;">
+      <input type="text" id="newUsername" placeholder="Usuario" required>
+      <input type="password" id="newPassword" placeholder="Contraseña" required>
+      <input type="password" id="confirmPassword" placeholder="Confirmar Contraseña" required>
+      <button type="button" onclick="register()">Crear Cuenta</button>
+    </form>
+    <div class="toggle-form">
+      ¿Ya tienes cuenta? <a onclick="toggleForm()">Inicia sesión aquí</a>
+    </div>
+  </div>
+
+  <div id="appScreen" class="app-container">
+    <div class="container">
+      <div class="app-header">
+        <h1>📋 Mi Lista de Tareas Organizada</h1>
+        <div class="user-info">
+          <span class="user-name">👤 <span id="currentUser"></span></span>
+          <button class="logout-btn" onclick="logout()">Cerrar Sesión</button>
+        </div>
+      </div>
+      
+      <div class="controls">
+        <div class="input-group">
+          <input type="text" id="nombreCarpeta" placeholder="Nombre de la carpeta">
+          <button class="add-folder-btn" onclick="agregarCarpeta()">📁 Crear Carpeta</button>
+        </div>
+        
+        <div class="input-group">
+          <select id="selectCarpeta">
+            <option value="">Selecciona una carpeta</option>
+          </select>
+          <input type="text" id="nombreTarea" placeholder="Nombre de la tarea">
+          <button class="add-task-btn" onclick="agregarTarea()">✅ Agregar Tarea</button>
+        </div>
+      </div>
+
+      <div id="carpetasContainer" class="folders-container"></div>
+    </div>
+  </div>
+
+  <script src="Js.js"></script>
+</body>
+</html>
